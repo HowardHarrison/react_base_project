@@ -1,11 +1,15 @@
-import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
+import { useGetUsersQuery } from './store/api/usersApi'
+import { useAppDispatch, useAppSelector } from './store/hooks'
+import { decrement, increment, reset } from './store/slices/counterSlice'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const dispatch = useAppDispatch()
+  const count = useAppSelector((state) => state.counter.value)
+  const { data: users, isLoading, isError } = useGetUsersQuery()
 
   return (
     <>
@@ -16,98 +20,57 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          <h1>Get started</h1>
+          <h1>Redux Toolkit + RTK Query</h1>
           <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+            Boilerplate is ready. Edit <code>src/store</code> to add slices and
+            API endpoints.
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+        <div className="counter">
+          <button type="button" onClick={() => dispatch(decrement())}>
+            -
+          </button>
+          <span>Count is {count}</span>
+          <button type="button" onClick={() => dispatch(increment())}>
+            +
+          </button>
+          <button type="button" onClick={() => dispatch(reset())}>
+            Reset
+          </button>
+        </div>
       </section>
 
       <div className="ticks"></div>
 
       <section id="next-steps">
         <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <h2>RTK Query — Users</h2>
+          {isLoading && <p>Loading users...</p>}
+          {isError && <p>Failed to load users.</p>}
+          {users && (
+            <ul>
+              {users.slice(0, 5).map((user) => (
+                <li key={user.id}>
+                  {user.name} ({user.email})
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
+          <h2>Project structure</h2>
           <ul>
             <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
+              <code>src/store/store.ts</code> — store configuration
             </li>
             <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
+              <code>src/store/slices/</code> — Redux slices
             </li>
             <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
+              <code>src/store/api/</code> — RTK Query APIs
             </li>
             <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
+              <code>src/store/hooks.ts</code> — typed Redux hooks
             </li>
           </ul>
         </div>
