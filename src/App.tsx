@@ -1,11 +1,13 @@
-import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
+import { useUsers } from './hooks/useUsers'
+import { useCounterStore } from './stores/useCounterStore'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { count, increment, decrement, reset } = useCounterStore()
+  const { data: users, isLoading, isError, error } = useUsers()
 
   return (
     <>
@@ -21,13 +23,34 @@ function App() {
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+        <div className="counter">
+          <p>Zustand count: {count}</p>
+          <div className="counter-actions">
+            <button type="button" onClick={decrement}>
+              -
+            </button>
+            <button type="button" onClick={increment}>
+              +
+            </button>
+            <button type="button" onClick={reset}>
+              Reset
+            </button>
+          </div>
+        </div>
+        <div className="users">
+          <h2>TanStack Query users</h2>
+          {isLoading && <p>Loading users...</p>}
+          {isError && <p>{error.message}</p>}
+          {users && (
+            <ul>
+              {users.slice(0, 3).map((user) => (
+                <li key={user.id}>
+                  {user.name} ({user.email})
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
 
       <div className="ticks"></div>
