@@ -2,14 +2,27 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
-import { useGetUsersQuery } from './store/api/usersApi'
+import {
+  useCreateUserMutation,
+  useGetUsersQuery,
+} from './api'
 import { useAppDispatch, useAppSelector } from './store/hooks'
 import { decrement, increment, reset } from './store/slices/counterSlice'
 
 function App() {
   const dispatch = useAppDispatch()
   const count = useAppSelector((state) => state.counter.value)
-  const { data: users, isLoading, isError } = useGetUsersQuery()
+  const { data: users, isLoading, isError, refetch } = useGetUsersQuery()
+  const [createUser, { isLoading: isCreating }] = useCreateUserMutation()
+
+  const handleCreateUser = async () => {
+    await createUser({
+      name: 'New User',
+      username: 'newuser',
+      email: 'newuser@example.com',
+    }).unwrap()
+    refetch()
+  }
 
   return (
     <>
@@ -44,7 +57,7 @@ function App() {
 
       <section id="next-steps">
         <div id="docs">
-          <h2>RTK Query — Users</h2>
+          <h2>RTK Query — Users API</h2>
           {isLoading && <p>Loading users...</p>}
           {isError && <p>Failed to load users.</p>}
           {users && (
@@ -56,21 +69,24 @@ function App() {
               ))}
             </ul>
           )}
+          <button type="button" onClick={handleCreateUser} disabled={isCreating}>
+            {isCreating ? 'Creating...' : 'Create user (POST)'}
+          </button>
         </div>
         <div id="social">
-          <h2>Project structure</h2>
+          <h2>API layer (RTK Query)</h2>
           <ul>
             <li>
-              <code>src/store/store.ts</code> — store configuration
+              <code>src/api/baseApi.ts</code> — base query &amp; tag types
             </li>
             <li>
-              <code>src/store/slices/</code> — Redux slices
+              <code>src/api/usersApi.ts</code> — queries &amp; mutations
             </li>
             <li>
-              <code>src/store/api/</code> — RTK Query APIs
+              <code>src/api/types/</code> — request/response types
             </li>
             <li>
-              <code>src/store/hooks.ts</code> — typed Redux hooks
+              <code>src/api/index.ts</code> — public API exports
             </li>
           </ul>
         </div>

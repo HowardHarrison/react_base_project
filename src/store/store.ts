@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
-import { baseApi } from './api/baseApi'
+import '../api'
+import { baseApi } from '../api/baseApi'
 import counterReducer from './slices/counterSlice'
 
 export const store = configureStore({
