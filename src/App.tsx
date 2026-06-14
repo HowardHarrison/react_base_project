@@ -1,6 +1,7 @@
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
+import { Button } from '@/components/ui/button'
 import { useUsers } from './hooks/useUsers'
 import { useCounterStore } from './stores/useCounterStore'
 import './App.css'
@@ -26,15 +27,15 @@ function App() {
         <div className="counter">
           <p>Zustand count: {count}</p>
           <div className="counter-actions">
-            <button type="button" onClick={decrement}>
+            <Button type="button" variant="outline" size="icon-sm" onClick={decrement}>
               -
-            </button>
-            <button type="button" onClick={increment}>
+            </Button>
+            <Button type="button" size="icon-sm" onClick={increment}>
               +
-            </button>
-            <button type="button" onClick={reset}>
+            </Button>
+            <Button type="button" variant="secondary" size="sm" onClick={reset}>
               Reset
-            </button>
+            </Button>
           </div>
         </div>
         <div className="users">
